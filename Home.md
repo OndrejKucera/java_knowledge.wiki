@@ -24,10 +24,10 @@ class file. It is the smallest unit of functionality the platform will deal with
 * Comments are ignored by javac
 * Reserved words `const` and `goto` aren't used
 * Literals: integer, float-point number, string, true, false, null
-* Primitive types: boolean(8b, depends on JVM), char(16b), byte(8b), short(16b), int(32b), long(64b), float(32b), double(64b)
-* Integer arithmetic in Java never produces an overflow or an underflow when you exceed the range of a given integer type. Instead, numbers just wrap around. Neither Java compiler or interpreter won’t warn you.
+* **Primitive types**: boolean(8b, depends on JVM), char(16b), byte(8b), short(16b), int(32b), long(64b), float(32b), double(64b)
+* **Integer arithmetic** in Java never produces an **overflow** or an **underflow** when you exceed the range of a given integer type. Instead, numbers just wrap around. Neither Java compiler or interpreter won’t warn you.
 * float point values are represented by _IEEE 754-1985 standard_
-* Java has positive and negative zero (depending on the direction from which the underflow occurred, and are equal), NaN for illegal operations (floating-point arithmetic never throw exceptions)
+* Java has **positive** and **negative zero** (depending on the direction from which the underflow occurred, and are equal), NaN for illegal operations (floating-point arithmetic never throw exceptions)
 * `instanceof` is good to used for check the type before casting
 * `final` is used before variable/field declaration. It means that value can not be changed after initialization
 * `static final` before field means that it s compile-time constant
