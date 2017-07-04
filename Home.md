@@ -1,6 +1,6 @@
 These notes definitely are not exhausted knowledge about Java.
 
-## General Information:
+## General Information
 * 1996 Java 1.0
 * Java is governed by Java Language Specification  (JLS)
 * Class based and object oriented language
