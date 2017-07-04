@@ -13,7 +13,15 @@ Virtual method: Interpreter checks the actual runtime type of the object referre
 Overriding (method) is not hiding (for static methods, fields). Hidden code is still possible to access.
 Overloading (method) means that there are more methods with same name, but they have different parameters.
 
-## Classes
+## Reference Types
+5 types: class, interface, enumerate, annotation, array
+are user-defined, can be "unlimited" number of them
+Memory for reference types (objects) is dynamically allocated on HEAP
+When object is passed to method, only reference to memory is passed (the memory is NOT copied) => Java is strictly pass-by-value -> it sends copy of reference
+Java program can not manipulate (like C) with references
+Can be converted: widening conversions (allowed automatically by the compiler) or narrowing conversions that require a cast (and possibly a runtime check).
+
+### Classes
 A class is a named collection of field that hold data values and methods.
 one of five reference types supported by Java
 operator new: creates new object (instance of class) or there are two other ways. Instance can be created by by dynamic loading mechanism or deserializing
@@ -29,7 +37,7 @@ every object has superclass "java.lang.Object"
 class has also static constructor "static { }"
 Signature of class can also declare one or more interfaces
  
-## Arrays
+### Arrays
 Type of object which holds zero or more primitive values (or references)
 Instance of array is object same as instance of class
 Memory usage: has object header 12 bytes (to accommodate a four-byte array length), the memory usage for stored object reference is 4 bytes  (primitive types are different). If the total memory usage of the array is not a multiple of 8 bytes, then the size is rounded up to the next multiple of 8 (just as for any other object).
@@ -49,15 +57,7 @@ wildcards <?> is concept of unknown type
 bounded wildcards: <? extends List>
 generic method: is able to take instance of any reference type public static <T> T comma(T a, T b)
  
-## Reference Types
-5 types: class, interface, enumerate, annotation, array
-are user-defined, can be "unlimited" number of them
-Memory for reference types (objects) is dynamically allocated on HEAP
-When object is passed to method, only reference to memory is passed (the memory is NOT copied) => Java is strictly pass-by-value -> it sends copy of reference
-Java program can not manipulate (like C) with references
-Can be converted: widening conversions (allowed automatically by the compiler) or narrowing conversions that require a cast (and possibly a runtime check).
- 
-## Interfaces
+### Interfaces
 all mandatory methods are implicitly abstract and public
 interface doesn’t define any instance fields. Fields are an implementation detail and interface is specification not implementation
 may contain nested types and it is implicitly public and static
@@ -67,14 +67,14 @@ it can extend other interfaces
 class has to declare all method of all interfaces, which implements, otherwise it has to be abstract.
 Marker interface: empty interface, technique to provide additional information about an object. By method instanceof() can be checked. (i.e. java.io.Serializable)
  
-## Enums
+### Enums
 have limited functionality, all (implicitly) extend java.lang.Enum
 All enums are effectively static, if it is member of class
 can not be extended, therefore enums themselves are always final
 It may implement interface
 You can use enum for singleton pattern. It will automatically support serialization and also guarantee thread-safety. + it’s already have private constructor.
  
-## Annotations
+### Annotations
 specialized kind of interface that annotate some part of code
 annotations do not change action of a compiled program but can change how program is treated by compiler (useful hint to compiler and IDE).
 should not change semantic of program and instead provide only information for compiler and etc.
