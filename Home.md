@@ -10,7 +10,7 @@ These notes definitely are not exhausted knowledge about Java.
 * Java **source code** are class files with extension .class. It has to be converted to Java bytecode for JVM 
 class file. It is the smallest unit of functionality the platform will deal with
 * javac: produce bytecode, But! it is not a real compiler
-* Start an application: _java <arguments> <program name>_
+* Start an application: _java `arguments` <program name>_
 * **bytecode**: It is an intermediate representation (half-source-half-machine code). One instruction has single byte. It means there are only 256 instructions. Why does bytecode exist? We want something efficient to run on JVM. (big-endian)
 * **JVM**: interpreter, memory management, provide cross-platform environment (and secure), self-management (optimization) 
 * **JIT**: just-in-time compilation, JVM defines the most usable part of the code and focusing optimization on it.
