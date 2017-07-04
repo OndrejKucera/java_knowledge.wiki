@@ -12,3 +12,113 @@ Method signature can contain checked exception
 Virtual method: Interpreter checks the actual runtime type of the object referred to by the variable and then finds the method that is appropriate for that type.
 Overriding (method) is not hiding (for static methods, fields). Hidden code is still possible to access.
 Overloading (method) means that there are more methods with same name, but they have different parameters.
+
+## Classes
+A class is a named collection of field that hold data values and methods.
+one of five reference types supported by Java
+operator new: creates new object (instance of class) or there are two other ways. Instance can be created by by dynamic loading mechanism or deserializing
+Instance class represents  a Java data type and contains metadata ‘Class<?> typeIntArray = int[].class’
+abstract: it's incomplete and can't be instantiated. When class has at least one abstract method then it has to be abstract. But abstract class doesn't have to have any abstract method.
+final: class can't be extended 
+If field is static and final it's compile-time constant
+public static field is essentially a global variable!!! (don't use it without final)
+transient: specified that a field is not part of the persistent state of an object and it doesn’t need to be serialized with the rest of the object
+volatile: semantic for concurrent use. The field must to be read from and flashed to main memory (not cached).
+strictfp: all its methods behave as if they were declared strictfp
+every object has superclass "java.lang.Object"
+class has also static constructor "static { }"
+Signature of class can also declare one or more interfaces
+ 
+## Arrays
+Type of object which holds zero or more primitive values (or references)
+Instance of array is object same as instance of class
+Memory usage: has object header 12 bytes (to accommodate a four-byte array length), the memory usage for stored object reference is 4 bytes  (primitive types are different). If the total memory usage of the array is not a multiple of 8 bytes, then the size is rounded up to the next multiple of 8 (just as for any other object).
+Implements Cloneable (array can always be cloned), Serializable (any array can be serialized if its element type can be too)
+When array is created then every element is automatically initialized on default value 
+Maximum length of array is Integer.MAX_VALUE (means NO long)
+Method clone() makes shallow copy of array (means only reference is copied not object)
+Good to use method System.arraycopy() for make deep copy of array
+Arrays can be converted to an another type of array
+java.util.Arrays has lot of utility methods as sorting, searching, comparing 
+Generic types
+<T> it's called 'type parameter'
+It is not possible use primitive types as value for 'type parameter'
+diamond syntax: from Java 7, less verbosity
+generic types are visible only in compile time. It is striped out by javac and is not reflected in the bytecode (it can make some code illegal i.e. overload methods)
+wildcards <?> is concept of unknown type
+bounded wildcards: <? extends List>
+generic method: is able to take instance of any reference type public static <T> T comma(T a, T b)
+ 
+## Reference Types
+5 types: class, interface, enumerate, annotation, array
+are user-defined, can be "unlimited" number of them
+Memory for reference types (objects) is dynamically allocated on HEAP
+When object is passed to method, only reference to memory is passed (the memory is NOT copied) => Java is strictly pass-by-value -> it sends copy of reference
+Java program can not manipulate (like C) with references
+Can be converted: widening conversions (allowed automatically by the compiler) or narrowing conversions that require a cast (and possibly a runtime check).
+ 
+## Interfaces
+all mandatory methods are implicitly abstract and public
+interface doesn’t define any instance fields. Fields are an implementation detail and interface is specification not implementation
+may contain nested types and it is implicitly public and static
+default (important for backward compatibility) and static (flaw in the design) method since Java 8
+not possible to make instance of interface (no constructor)
+it can extend other interfaces 
+class has to declare all method of all interfaces, which implements, otherwise it has to be abstract.
+Marker interface: empty interface, technique to provide additional information about an object. By method instanceof() can be checked. (i.e. java.io.Serializable)
+ 
+## Enums
+have limited functionality, all (implicitly) extend java.lang.Enum
+All enums are effectively static, if it is member of class
+can not be extended, therefore enums themselves are always final
+It may implement interface
+You can use enum for singleton pattern. It will automatically support serialization and also guarantee thread-safety. + it’s already have private constructor.
+ 
+## Annotations
+specialized kind of interface that annotate some part of code
+annotations do not change action of a compiled program but can change how program is treated by compiler (useful hint to compiler and IDE).
+should not change semantic of program and instead provide only information for compiler and etc.
+3 types of annotations: marker, single value, full
+Java defines built-in annotations:
+there are many imported from java.lang.annotation: @Target, @Retention, atd.
+5 are included in java.lang: @Deprecated, @Override and @SuppressWarnings, @SafeVarargs, @FunctionalInterface
+@FunctionalInterface (interface can be used as a target for lambda expression)
+all extend java.lang.annotation.Annotation
+"meta-annotations" for specifying where new annotation type should be use. Two type: @Target and @Retention.
+ 
+## Nested Types
+Are used for two reasons: code needs especially intimate access (bend rules of encapsulation), required for specific reason in very small section of code.
+4 types
+static member types: works like regular top-level (nested interface, enum and annotation are implicitly static), it can access static members of the class
+nonstatic member classes: is simply member type, has access to all fields and methods, only class can be nonstatic member types, is always associated with the instance of the enclosing type
+local classes:  has its own copy of local variables, Java implements ‘closures’ as local classes, anonymous classes (has no name), and lambda expressions (that replaces anonymous classes)
+ 
+## Packages
+package is named collection of (related) classes
+java.lang: contains most fundamental classes of language
+java.util: contains utility classes
+java.io: contains classes for input and output
+java.net: classes for networking
+CLASS PATH => let know interpreter where to look for other classes
+Command ‘java’ run interpreter, jar archive '-jar' or '-classpath' can be used
+ 
+## java.lang.Object
+toString(): return textual representation of an object
+equals(), hashCode(): if two objects are equal they should have same hashes
+If method equals() is override then method hashCode() must be override too
+Comparable::compareTo(): for ordering
+clone(): it works only if java.lang.Clonable interface is implemented. Use rather copy by constructor!
+finalize(): called by the garbage collector on an object when garbage collection determines that there are no more references to the object
+getClass(): returns the runtime class of this object
+notify(): wakes up a single thread that is waiting on this object's monitor
+wait(): causes the current thread to wait until another thread invokes the notify()
+ 
+## Exceptions
+2 types: checked and unchecked
+Checked exceptions arise under under well-defined circumstances. Application may be able to partially or fully recover
+Unchecked: OutOfMemoryError, NullPointerException
+It is object of java.lang.Throwable, which has one of two subclasses java.lang.Error and java.lang.Exception
+Exception object that is error in unchecked, usually we don't want to catch them. (out of memory, file is corrupted, ...). Subclass of exception is RuntimeException is also unchecked
+The checked exceptions can be caught and handled
+Method getMessage(): human readable text, which specified problem
+Exception has four public constructors: custom exceptions classes should implement all of them.
