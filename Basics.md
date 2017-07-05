@@ -16,25 +16,25 @@ Method signature can contain checked exception
 ## Reference Types
 * **5 types**: class, interface, enumerate, annotation, array
 * They are user-defined, can be "unlimited" number of them
-* Memory for reference types (objects) is dynamically allocated on HEAP
+* Memory for reference types (objects) is dynamically **allocated on HEAP**
 * When object is passed to method, only reference to memory is passed (the memory is NOT copied) => Java is strictly **pass-by-value** -> it sends copy of reference
 * Java program can not manipulate (like C) with references
 * Can be converted: widening conversions (allowed automatically by the compiler) or narrowing conversions that require a cast (and possibly a runtime check).
 
 ### Classes
 * A class is a named collection of fields that hold data values and methods.
-* operator **new** creates new object (an instance of a class). There are two other ways. Instance can be created by dynamic loading mechanism or deserializing
-Instance class represents  a Java data type and contains metadata ‘Class<?> typeIntArray = int[].class’
-abstract: it's incomplete and can't be instantiated. When class has at least one abstract method then it has to be abstract. But abstract class doesn't have to have any abstract method.
-final: class can't be extended 
-If field is static and final it's compile-time constant
-public static field is essentially a global variable!!! (don't use it without final)
-transient: specified that a field is not part of the persistent state of an object and it doesn’t need to be serialized with the rest of the object
-volatile: semantic for concurrent use. The field must to be read from and flashed to main memory (not cached).
-strictfp: all its methods behave as if they were declared strictfp
-every object has superclass "java.lang.Object"
-class has also static constructor "static { }"
-Signature of class can also declare one or more interfaces
+* Operator `new` creates new object (an instance of a class). There are two other ways. Instance can be created by dynamic loading mechanism or deserializing
+* Instance class represents a Java data type and contains metadata `Class<?> typeIntArray = int[].class`
+* `abstract` it's incomplete and can't be instantiated. When a class has at least one abstract method then it has to be abstract. But abstract class doesn't have to have any abstract method.
+* `final` class can't be extended 
+* If the field is static and final it's compile-time constant
+* `public static` field is essentially a global variable!!! (don't use it without final)
+* `transient` specifies that a field is not part of the persistent state of an object and it doesn’t need to be serialized with the rest of the object
+* `volatile` semantic for concurrent use. The field must be read from and flushed to main memory (not cached).
+* `strictfp` all its methods behave as if they were declared strictfp
+* Every object has superclass `java.lang.Object`
+* Class has also static constructor `static { }`
+* Signature of class can also declare one or more interfaces
  
 ### Arrays
 Type of object which holds zero or more primitive values (or references)
