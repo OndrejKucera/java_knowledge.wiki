@@ -1,4 +1,4 @@
-[Home](https://github.com/OndrejKucera/java_knowledge/wiki)  
+[General Description](https://github.com/OndrejKucera/java_knowledge/General-Description)  
 [Basics](https://github.com/OndrejKucera/java_knowledge/wiki/Basics)  
 [Java Collections](https://github.com/OndrejKucera/java_knowledge/wiki/Java-Collections)  
 [Concurrency](https://github.com/OndrejKucera/java_knowledge/wiki/Concurrency)  
