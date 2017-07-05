@@ -121,3 +121,14 @@ Exception object that is error in unchecked, usually we don't want to catch them
 The checked exceptions can be caught and handled
 Method getMessage(): human readable text, which specified problem
 Exception has four public constructors: custom exceptions classes should implement all of them.
+
+## Javadoc
+* `@author` name
+* `@version` text
+* `@param` parameter-name description
+* `@return` description
+* `@exception` full-classname description (@throws full-classname description)
+* `@depricated` explanation
+* `@see` reference
+* `{@link reference}`
+* **reference**: `java.io.InputStream#reset`
