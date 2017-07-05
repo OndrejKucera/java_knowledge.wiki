@@ -9,22 +9,21 @@
 * `default` can be used only in interfaces. It says that there is provide default implementation (since Java 8)
 Method signature can contain checked exception
 * `...` variable-length argument lists. It can be used in parameter of method e.g. (int...  rest), the last argument can be repeated, the rest is declared as array
-Virtual method: Interpreter checks the actual runtime type of the object referred to by the variable and then finds the method that is appropriate for that type.
-Overriding (method) is not hiding (for static methods, fields). Hidden code is still possible to access.
-Overloading (method) means that there are more methods with same name, but they have different parameters.
+* **Virtual method**: Interpreter checks the actual runtime type of the object referred to by the variable and then finds the method that is appropriate for that type.
+* **Overriding** (method) is not hiding (for static methods, fields). Hidden code is still possible to access.
+* **Overloading** (method) means that there are more methods with the same name, but they have different parameters.
 
 ## Reference Types
-5 types: class, interface, enumerate, annotation, array
-are user-defined, can be "unlimited" number of them
-Memory for reference types (objects) is dynamically allocated on HEAP
-When object is passed to method, only reference to memory is passed (the memory is NOT copied) => Java is strictly pass-by-value -> it sends copy of reference
-Java program can not manipulate (like C) with references
-Can be converted: widening conversions (allowed automatically by the compiler) or narrowing conversions that require a cast (and possibly a runtime check).
+* **5 types**: class, interface, enumerate, annotation, array
+* They are user-defined, can be "unlimited" number of them
+* Memory for reference types (objects) is dynamically allocated on HEAP
+* When object is passed to method, only reference to memory is passed (the memory is NOT copied) => Java is strictly **pass-by-value** -> it sends copy of reference
+* Java program can not manipulate (like C) with references
+* Can be converted: widening conversions (allowed automatically by the compiler) or narrowing conversions that require a cast (and possibly a runtime check).
 
 ### Classes
-A class is a named collection of field that hold data values and methods.
-one of five reference types supported by Java
-operator new: creates new object (instance of class) or there are two other ways. Instance can be created by by dynamic loading mechanism or deserializing
+* A class is a named collection of fields that hold data values and methods.
+* operator **new** creates new object (an instance of a class). There are two other ways. Instance can be created by dynamic loading mechanism or deserializing
 Instance class represents  a Java data type and contains metadata ‘Class<?> typeIntArray = int[].class’
 abstract: it's incomplete and can't be instantiated. When class has at least one abstract method then it has to be abstract. But abstract class doesn't have to have any abstract method.
 final: class can't be extended 
