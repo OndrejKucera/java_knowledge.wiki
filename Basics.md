@@ -14,7 +14,7 @@ Method signature can contain checked exception
 * **Overloading** (method) means that there are more methods with the same name, but they have different parameters.
 
 ## Reference Types
-* **5 types**: class, interface, enumerate, annotation, array
+* **5 types**: [class](https://github.com/OndrejKucera/java_knowledge/wiki/Basics/_edit#classes), interface, enumerate, annotation, [array](https://github.com/OndrejKucera/java_knowledge/wiki/Basics/_edit#arrays)
 * They are user-defined, can be "unlimited" number of them
 * Memory for reference types (objects) is **dynamically allocated on HEAP**
 * When object is passed to method, only reference to memory is passed (the memory is NOT copied) => Java is strictly **pass-by-value** -> it sends copy of reference
@@ -39,7 +39,7 @@ Method signature can contain checked exception
 ### Arrays
 * Type of object which holds zero or more primitive values or references
 * Instance of array is object same as instance of class
-* **Memory usage**: Array has object header 12 bytes (to accommodate a four-byte array length), the memory usage for stored object reference is 4 bytes  (primitive types are different). If the total memory usage of the array is not a multiple of 8 bytes, then the size is rounded up to the next multiple of 8 (just as for any other object).
+* **Memory usage**: Array has object **header 12 bytes** (to accommodate a four-byte array length), the memory usage for stored object **reference is 4 bytes**  (primitive types are different). If the total memory usage of the array is not a multiple of 8 bytes, then the **size is rounded up** to the next multiple of 8 (just as for any other object).
 * Implements `Cloneable` (array can always be cloned), `Serializable` (any array can be serialized if its element type can be too)
 * When array is created then every element is automatically initialized to default value 
 * Maximum length of an array is `Integer.MAX_VALUE` (means NO long)
