@@ -30,7 +30,7 @@ class file. It is the smallest unit of functionality the platform will deal with
 * Java has **positive** and **negative zero** (depending on the direction from which the underflow occurred, and are equal), NaN for illegal operations (floating-point arithmetic never throw exceptions)
 * `instanceof` is good to used for check the type before casting
 * `final` is used before variable/field declaration. It means that value can not be changed after initialization
-* `static final` before field means that it s compile-time constant
+* `static final` before field means that it is compile-time constant
 * **unboxing** and **auto-boxing** conversion for example from Boolean is automatically taken primitive boolean value 
 * `switch` works only with int, char, byte, short, String or enum
 * `synchronized` support for multithreading, it can lock some object for block of code or can be used as method modifier (then it lock class or object)
@@ -42,3 +42,23 @@ class file. It is the smallest unit of functionality the platform will deal with
 * Class: use names that are nouns because it is designed to represent object
 * Interface: use an adjective because it provides additional information (Annotations also). If it will be using more like an abstract super class use noun as a name.
 * Method: the first word should be verb
+
+## Java Command lines tools
+* javac - Java source code compiler
+* java - the executable that starts JVM
+* jar - utility for manipulating with Java Archive (.jar)
+* javadoc: produce Java documentation from Java source files
+* jdes: tool for analyzing dependencies
+* jstat: provide static information about java process
+* jstack: produce a stack trace for each Java thread
+
+## Java Useful Libraries
+* Guice - support for dependency injection
+* Guava - new collections, utility for string and collections, ...
+* Spring -
+* Slf4j - for logging 
+* okHttp - http client
+* Retrofit - handle http answers
+* RxJava - reactive programming 
+* Lombok - setters, getters, ...
+
