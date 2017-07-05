@@ -24,7 +24,7 @@ Method signature can contain checked exception
 ### Classes
 * A class is a named collection of fields that hold data values and methods.
 * Operator `new` creates new object (an instance of a class). There are two other ways. Instance can be created by dynamic loading mechanism or deserializing
-* Instance class represents a Java data type and contains metadata `Class<?> typeIntArray = int[].class`
+* Instance of a class represents a Java data type and contains metadata `Class<?> typeIntArray = int[].class`
 * `abstract` it's incomplete and can't be instantiated. When a class has at least one abstract method then it has to be abstract. But abstract class doesn't have to have any abstract method.
 * `final` class can't be extended 
 * If the field is static and final it's compile-time constant
@@ -37,9 +37,9 @@ Method signature can contain checked exception
 * Signature of class can also declare one or more interfaces
  
 ### Arrays
-Type of object which holds zero or more primitive values (or references)
-Instance of array is object same as instance of class
-Memory usage: has object header 12 bytes (to accommodate a four-byte array length), the memory usage for stored object reference is 4 bytes  (primitive types are different). If the total memory usage of the array is not a multiple of 8 bytes, then the size is rounded up to the next multiple of 8 (just as for any other object).
+* Type of object which holds zero or more primitive values or references
+* Instance of array is object same as instance of class
+* **Memory usage**: has object header 12 bytes (to accommodate a four-byte array length), the memory usage for stored object reference is 4 bytes  (primitive types are different). If the total memory usage of the array is not a multiple of 8 bytes, then the size is rounded up to the next multiple of 8 (just as for any other object).
 Implements Cloneable (array can always be cloned), Serializable (any array can be serialized if its element type can be too)
 When array is created then every element is automatically initialized on default value 
 Maximum length of array is Integer.MAX_VALUE (means NO long)
