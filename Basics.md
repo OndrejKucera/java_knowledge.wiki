@@ -16,10 +16,10 @@ Method signature can contain checked exception
 ## Reference Types
 * **5 types**: class, interface, enumerate, annotation, array
 * They are user-defined, can be "unlimited" number of them
-* Memory for reference types (objects) is dynamically **allocated on HEAP**
+* Memory for reference types (objects) is **dynamically allocated on HEAP**
 * When object is passed to method, only reference to memory is passed (the memory is NOT copied) => Java is strictly **pass-by-value** -> it sends copy of reference
 * Java program can not manipulate (like C) with references
-* Can be converted: widening conversions (allowed automatically by the compiler) or narrowing conversions that require a cast (and possibly a runtime check).
+* Can be **converted** - widening conversions (allowed automatically by the compiler) or narrowing conversions that require a cast (and possibly a runtime check).
 
 ### Classes
 * A class is a named collection of fields that hold data values and methods.
@@ -39,22 +39,14 @@ Method signature can contain checked exception
 ### Arrays
 * Type of object which holds zero or more primitive values or references
 * Instance of array is object same as instance of class
-* **Memory usage**: has object header 12 bytes (to accommodate a four-byte array length), the memory usage for stored object reference is 4 bytes  (primitive types are different). If the total memory usage of the array is not a multiple of 8 bytes, then the size is rounded up to the next multiple of 8 (just as for any other object).
-Implements Cloneable (array can always be cloned), Serializable (any array can be serialized if its element type can be too)
-When array is created then every element is automatically initialized on default value 
-Maximum length of array is Integer.MAX_VALUE (means NO long)
-Method clone() makes shallow copy of array (means only reference is copied not object)
-Good to use method System.arraycopy() for make deep copy of array
-Arrays can be converted to an another type of array
-java.util.Arrays has lot of utility methods as sorting, searching, comparing 
-Generic types
-<T> it's called 'type parameter'
-It is not possible use primitive types as value for 'type parameter'
-diamond syntax: from Java 7, less verbosity
-generic types are visible only in compile time. It is striped out by javac and is not reflected in the bytecode (it can make some code illegal i.e. overload methods)
-wildcards <?> is concept of unknown type
-bounded wildcards: <? extends List>
-generic method: is able to take instance of any reference type public static <T> T comma(T a, T b)
+* **Memory usage**: Array has object header 12 bytes (to accommodate a four-byte array length), the memory usage for stored object reference is 4 bytes  (primitive types are different). If the total memory usage of the array is not a multiple of 8 bytes, then the size is rounded up to the next multiple of 8 (just as for any other object).
+* Implements `Cloneable` (array can always be cloned), `Serializable` (any array can be serialized if its element type can be too)
+* When array is created then every element is automatically initialized to default value 
+* Maximum length of an array is `Integer.MAX_VALUE` (means NO long)
+* Method `clone()` makes shallow copy of array (means only references are copied not objects)
+* Good to use method `System.arraycopy()` for make **deep copy** of array
+* Arrays can be converted to an another type of array
+* `java.util.Arrays` has lot of utility methods as sorting, searching, comparing 
  
 ### Interfaces
 all mandatory methods are implicitly abstract and public
@@ -84,7 +76,16 @@ there are many imported from java.lang.annotation: @Target, @Retention, atd.
 @FunctionalInterface (interface can be used as a target for lambda expression)
 all extend java.lang.annotation.Annotation
 "meta-annotations" for specifying where new annotation type should be use. Two type: @Target and @Retention.
- 
+
+## Generic types
+<T> it's called 'type parameter'
+It is not possible use primitive types as value for 'type parameter'
+diamond syntax: from Java 7, less verbosity
+generic types are visible only in compile time. It is striped out by javac and is not reflected in the bytecode (it can make some code illegal i.e. overload methods)
+wildcards <?> is concept of unknown type
+bounded wildcards: <? extends List>
+generic method: is able to take instance of any reference type public static <T> T comma(T a, T b)
+
 ## Nested Types
 Are used for two reasons: code needs especially intimate access (bend rules of encapsulation), required for specific reason in very small section of code.
 4 types
