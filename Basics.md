@@ -122,6 +122,8 @@ wait(): causes the current thread to wait until another thread invokes the notif
 * It is not good practice catch `Exception` object that is an `Error`. They are errors from the JVM and are the most serious kind of Exception in Java.
 * Method `getMessage()` human readable text, which specified problem
 * `Exception` has four public constructors: custom exceptions classes should implement all of them.
+* Don't lose a Stacktrace - use `throw new MyException(exception)`
+* Don't forget to close the resources - the `finally` block 
 
 ## Javadoc
 * `@author` name
