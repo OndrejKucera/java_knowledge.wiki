@@ -114,14 +114,14 @@ notify(): wakes up a single thread that is waiting on this object's monitor
 wait(): causes the current thread to wait until another thread invokes the notify()
  
 ## Exceptions
-2 types: checked and unchecked
-Checked exceptions arise under under well-defined circumstances. Application may be able to partially or fully recover
-Unchecked: OutOfMemoryError, NullPointerException
-It is object of java.lang.Throwable, which has one of two subclasses java.lang.Error and java.lang.Exception
-Exception object that is error in unchecked, usually we don't want to catch them. (out of memory, file is corrupted, ...). Subclass of exception is RuntimeException is also unchecked
-The checked exceptions can be caught and handled
-Method getMessage(): human readable text, which specified problem
-Exception has four public constructors: custom exceptions classes should implement all of them.
+* There are 2 types of exceptions - checked and unchecked
+* **Checked exceptions** arise under well-defined circumstances. Application may be able to partially or fully **recover**
+* Use **unchecked exception** when there is **no recovery**. For example, when the memory of the server is overused. Examples of unchecked exceptions are OutOfMemoryError or NullPointerException
+* Subclass of Exception is RuntimeException is also unchecked
+* It is an object of `java.lang.Throwable`, which has one of two subclasses `java.lang.Error` and `java.lang.Exception`
+* It is not good practice catch `Exception` object that is an `Error`. They are errors from the JVM and are the most serious kind of Exception in Java.
+* Method `getMessage()` human readable text, which specified problem
+* `Exception` has four public constructors: custom exceptions classes should implement all of them.
 
 ## Javadoc
 * `@author` name
