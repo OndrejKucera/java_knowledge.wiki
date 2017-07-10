@@ -49,11 +49,11 @@ Method signature can contain checked exception
 * `java.util.Arrays` has lot of utility methods as sorting, searching, comparing 
  
 ### Interfaces
-all mandatory methods are implicitly abstract and public
-interface doesn’t define any instance fields. Fields are an implementation detail and interface is specification not implementation
-may contain nested types and it is implicitly public and static
-default (important for backward compatibility) and static (flaw in the design) method since Java 8
-not possible to make instance of interface (no constructor)
+* All mandatory methods are implicitly abstract and public
+* Interface doesn’t define any instance fields. Fields are an implementation detail and interface is specification not implementation
+* May contain nested types and it is implicitly public and static
+* `default` method  - important for backward compatibility) and `static` (flaw in the design) method since Java 8
+not possible to make an instance of an interface (no constructor) https://stackoverflow.com/questions/512877/why-cant-i-define-a-static-method-in-a-java-interface
 it can extend other interfaces 
 class has to declare all method of all interfaces, which implements, otherwise it has to be abstract.
 Marker interface: empty interface, technique to provide additional information about an object. By method instanceof() can be checked. (i.e. java.io.Serializable)
