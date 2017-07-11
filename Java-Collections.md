@@ -40,11 +40,11 @@ Classes contain static util methods for a work with Array/Collection
 * They are anonymous functions that are not associated with a class and can be treated as value
 * Can be used whenever the type is a functional interface ([single abstract method, SAM](https://stackoverflow.com/a/17913661/5826090)). It provides the implementation of the abstract method.  
 **Lambda expression should satisfy:**
-  * Lambda must appear where an instance of an interface (@FunctionalInterface) type is expected
-  * Expected interface type should have exactly one mandatory method (single non-default method)
-  * Expected interface method should have a signature that exactly matches that of Lambda expression
+  * Lambda must appear where an i**nstance of an interface** (@FunctionalInterface) type **is expected**
+  * Expected interface type should have exactly **one mandatory method** (single non-default method)
+  * Expected interface method should have a **signature** that **exactly matches** that of Lambda expression
 * Variable in the surrounding scope can be used in a Lambda expression, but they must be either final or effectively final
-* Method (static or instance) reference: `target_reference::method_name` 
+* **Method** (static or instance) **reference**: `target_reference::method_name` 
 * `Consumer<T>` takes single value and returns nothing
 * **Supplier** is opposite to Consumer
 * `Function<T, R>` accepts one argument and returns one
