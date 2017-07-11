@@ -1,1 +1,47 @@
-*
+## Java Virtual Machine
+abstract computing machine (i.e. JVM HotSpot)
+JVM parameters:
+-Xms<heap size>[g|m|k] -Xmx<heap size>[g|m|k]
+-XX:MaxMetaspaceSize=<metaspace size>[g|m|k]
+-Xmn<young size>[g|m|k]
+-XX:SurvivorRatio=<ratio>
+-XX:+HeapDumpOnOutOfMemoryError
+### Class files
+it has very specific layout with section of magic number, standard version, constant pool, access flag (public, ...), class name, inheritance info, implemented interfaces, fields, methods, attributes
+often used section is constant pool. It holds representation of all methods, classes, fields and constants that class needs to refer to
+### Class object
+you can obtain class object by method o.getClass(), String.class, Integer.TYPE. Class object contains metadata: methods, fields, constructors
+### Memory address
+jvm memory is array of bytes with addresses (pointer), where one field has 4 bytes.
+Java references are called handles, it is pointer on pointer. Second pointers are stored in special table.
+### Memory object
+http://www.slideshare.net/cnbailey/memory-efficient-java
+### Class Loader
+add new types to running JVM process and it is only way how new code can enter a system.
+**loading** - loader reads class files and generates binary data into method area. For every class is stored: type, name and parent name, constans, references (class, field, method), method code. After loading class object, the JVM creates (only one) object of type Class in the Metaspace (non-heap memory).
+**linking**:
+verification - loader verify correctness of file .class and bytecode for a preventing the JVM from undefined state or crash. JVM allocates memory for class variables. 
+Preparations and resolution: check whether all classes that are necessary are known to the runtime if not new loading process can be started. (Optionally) Replacing symbolic references from the type with direct references.  
+**initializing** - all static variables are assigned with their values defined in the code and static blocks (if any) are run.
+### Classloader hierarchy
+The loader try to resolve and load class only if parent is unable 
+Primordial classloader - first class loader in any JVM process. It is used to load core system classes
+Extension classloader - used only load JDK extension 
+Application classloader - loads application code from classpath
+It is possible to define your own loader (then you will need reflection)
+### JVM Memory
+Heap - contiguous (shared) block of memory, which is reserved at JVM startup. It is used for 	all new objects. (4 parts: eden, 2 survivor space, old generation)
+OutOfMemoryError - When java heap is full. We can use ‘Java Heap dump’ which is a snapshot of Java Heap Memory (commands jmap, jhat)
+MetaSpace - it is in native memory (OS heap), Metaspace auto increases its size by default, it is garbage collected when reach MaxMetaspaceSize. It contains Method area + code cache (JIT optimization)
+problem with class loader leak => too many classes are loaded.
+Method area - all class level information class name, parent name class name, methods bytecode, and variables information etc. are stored, including static variables
+Stack - Each thread has run-time stack where frames are stored with method calls (depth 20,000-ish calls). All local variables of that method are stored in their corresponding frame
+PC Registers - store address of current execution instruction. Each thread has separate
+Native Method Stacks - For every thread, separate native stack is created. It stores native method information.
+### Execution Engine
+execute bytecode (.class), contain two executing modes client and server
+Interpreter - interprets byte code line by line, if method is called many time, every time interpreted is required
+Just-In-Time Compiler(JIT) - increase efficiency of interpreter, It compiles entire bytecode change it to native code, whenever interpreter see repeated method call.
+Garbage Collector - destroy unreferenced object from heap memory
+### Java Native Interface (JNI)
+### Native Method Libraries
