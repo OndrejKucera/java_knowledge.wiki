@@ -18,13 +18,13 @@
 * **Memory Object**
   * http://www.slideshare.net/cnbailey/memory-efficient-java
 * **Class Loader**
-add new types to running JVM process and it is only way how new code can enter a system.
-**loading** - loader reads class files and generates binary data into method area. For every class is stored: type, name and parent name, constans, references (class, field, method), method code. After loading class object, the JVM creates (only one) object of type Class in the Metaspace (non-heap memory).
-**linking**:
-verification - loader verify correctness of file .class and bytecode for a preventing the JVM from undefined state or crash. JVM allocates memory for class variables. 
-Preparations and resolution: check whether all classes that are necessary are known to the runtime if not new loading process can be started. (Optionally) Replacing symbolic references from the type with direct references.  
-**initializing** - all static variables are assigned with their values defined in the code and static blocks (if any) are run.
-### Classloader hierarchy
+**Add new types to running JVM** process and it is only way how new code can enter a system.
+  * **loading** - loader reads Class Files and generates binary data into method area. For every class is stored - type, name and parent name, constants, references (class, field, method), method code. After loading class object, the JVM creates (only one) object of type Class in the Metaspace (non-heap memory).
+  * **linking**
+    * verification - loader verify the correctness of file `.class` and bytecode for a preventing the JVM from undefined state or crash. JVM allocates memory for class variables. 
+    * preparations and resolution - check whether all classes that are necessary are known to the runtime if not new loading process can be started. (Optionally) Replacing symbolic references from the type with direct references.
+  * **initializing** - all static variables are assigned with their values defined in the code and static blocks (if any) are run.
+### Classloader Hierarchy
 The loader try to resolve and load class only if parent is unable 
 Primordial classloader - first class loader in any JVM process. It is used to load core system classes
 Extension classloader - used only load JDK extension 
