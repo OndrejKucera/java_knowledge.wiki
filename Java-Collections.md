@@ -2,25 +2,25 @@
 ### Collection
 * Parameterized interface that represents generalized grouping of object
 * Specified methods - adding, removing, testing object for membership, iterating, return elements as an array, return the size of the collection
-#### Set
-* It doesn’t allow duplicates. Otherwise nothing really special
-* **HashSet** - represent by hash table
-* **TreeSet** - implements SortedSet, it is [red-black tree](https://en.wikipedia.org/wiki/Red%E2%80%93black_tree)
-* **LinkedHashSet** - keeps order, hash table
-* EnumSet - only enum values
-* CopyOnWriterArraySet - thread safe without synchronized methods, implemented as array
-#### List
-* Each element of the list has position or index. It is similar as Array but size can be changed.
-* **LinkedList** - needs more memory than ArrayList (double-linked list). It is efficient for working with beginning and end of the list but inefficient for random access. Good for adding and removing elements.
-* **ArrayList** - array allocate more 1.5x more space when it is full
-* CopyOnWriteArrayList - thread safe, fast traversal, slow modification
-* Vector - just legacy (Java 1.0) -> should not be used
-* Stack - legacy, extends Vector, use Deque instead!
-#### Queue & BlockingQueue
-* It has fixed capacity. It is possible to access only first element
-* **PriorityQueue**: needs comparator
-* **ArrayDeque**: can be used as stack
-* Methods: `add()`, `offer()`, `put()`, `remove()`, `poll()`, `take()`
+* **Set**
+  * It doesn’t allow duplicates. Otherwise nothing really special
+  * **HashSet** - represent by hash table
+  * **TreeSet** - implements SortedSet, it is [red-black tree](https://en.wikipedia.org/wiki/Red%E2%80%93black_tree)
+  * **LinkedHashSet** - keeps order, hash table
+  * EnumSet - only enum values
+  * CopyOnWriterArraySet - thread safe without synchronized methods, implemented as array  
+* **List**
+  * Each element of the list has position or index. It is similar as Array but size can be changed.
+  * **LinkedList** - needs more memory than ArrayList (double-linked list). It is efficient for working with beginning and end of the list but inefficient for random access. Good for adding and removing elements.
+  * **ArrayList** - array allocate more 1.5x more space when it is full
+  * CopyOnWriteArrayList - thread safe, fast traversal, slow modification
+  * Vector - just legacy (Java 1.0) -> should not be used
+  * Stack - legacy, extends Vector, use Deque instead!  
+* **Queue & BlockingQueue**
+  * It has fixed capacity. It is possible to access only first element
+  * **PriorityQueue**: needs comparator
+  * **ArrayDeque**: can be used as stack
+  * Methods: `add()`, `offer()`, `put()`, `remove()`, `poll()`, `take()`
 ### Map:
 * It is the interface and does **not implement Collection** interface
 * It is a set of key objects that map value object
@@ -39,7 +39,7 @@ Classes contain static util methods for a work with Array/Collection
 ## Lambda Expressions
 * They are anonymous functions that are not associated with a class and can be treated as value
 * Can be used whenever the type is a functional interface ([single abstract method, SAM](https://stackoverflow.com/a/17913661/5826090)). It provides the implementation of the abstract method.  
-**Lambda expression should satisfy:**
+* **Lambda expression should satisfy:**
   * Lambda must appear where an i**nstance of an interface** (@FunctionalInterface) type **is expected**
   * Expected interface type should have exactly **one mandatory method** (single non-default method)
   * Expected interface method should have a **signature** that **exactly matches** that of Lambda expression
