@@ -39,7 +39,7 @@ http://blog.jamesdbloom.com/JVMInternals.html#stack_restrictions
   * Method area - all class level information - class name, parent name class name, methods bytecode, and variables information etc. are stored, including static variables
 * **Stack** - Each thread has run-time stack where frames are stored with method calls (depth 20,000-ish calls). All **local variables** of that method are stored **in their corresponding frame**
 * **PC Registers** - store address of current execution instruction. Each thread has separate
-* Native Method Stacks - a separate native stack is created for every thread. It stores native method information.
+* **Native Method Stacks** - a separate native stack is created for every thread. It stores native method information.
 ### Execution Engine
 * It executes bytecode (.class), contain two **executing modes** client and server
 * **Interpreter** - interprets bytecode line by line, if method is called many time, every time interpreted is required
