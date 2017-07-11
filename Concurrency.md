@@ -9,7 +9,7 @@
   * `TERMINATED` - execution completed
 * Thread methods:
   * `getId()` - id number of thread
-  * `setName()` - getName(): name of the thread can be set
+  * `setName()` - getName(), name of the thread can be set
   * `getState()` - returns Thread.State
   * `isAlive()` - is thread still alive?
   * `start()` - creates new application thread and schedule it
