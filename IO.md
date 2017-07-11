@@ -26,7 +26,7 @@
 ## Handling I/O and File
  * `File` is a cornerstone of an original way to do file i/o and represents file or directory. It has lots of methods
  * `Stream` is the sequential stream of bytes from disk or other sources. Abstract subclasses are `InputStream` and `OutputStream` then there are more specific `FileInputStream` or `FileOutputStreams`. It is dealing with the lack of flexibility. Often it is combined with `Reader` or `Writer` classes that provide character stream level of interaction.
- * The Modern I/O:
+ * **The Modern I/O**
     * brand new API for i/o called **NIO.2**, package - `java.nio.file`
     * Files:
       * `File.createFile(target, attributes)`
