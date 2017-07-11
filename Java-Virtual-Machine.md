@@ -30,14 +30,14 @@ Extension classloader - used only load JDK extension
 Application classloader - loads application code from classpath
 It is possible to define your own loader (then you will need reflection)
 ### JVM Memory
-http://blog.jamesdbloom.com/JVMInternals.html#stack_restrictions
-Heap - contiguous (shared) block of memory, which is reserved at JVM startup. It is used for 	all new objects. (4 parts: eden, 2 survivor space, old generation)
+http://blog.jamesdbloom.com/JVMInternals.html#stack_restrictions  
+* **Heap** - contiguous (shared) block of memory, which is reserved at JVM startup. It is used for 	all new objects. (4 parts: eden, 2 survivor space, old generation)
 OutOfMemoryError - When java heap is full. We can use ‘Java Heap dump’ which is a snapshot of Java Heap Memory (commands jmap, jhat)
-MetaSpace - it is in native memory (OS heap), Metaspace auto increases its size by default, it is garbage collected when reach MaxMetaspaceSize. It contains Method area + code cache (JIT optimization)
+* **MetaSpace** - it is in native memory (OS heap), Metaspace auto increases its size by default, it is garbage collected when reach MaxMetaspaceSize. It contains Method area + code cache (JIT optimization)
 problem with class loader leak => too many classes are loaded.
 Method area - all class level information class name, parent name class name, methods bytecode, and variables information etc. are stored, including static variables
-Stack - Each thread has run-time stack where frames are stored with method calls (depth 20,000-ish calls). All local variables of that method are stored in their corresponding frame
-PC Registers - store address of current execution instruction. Each thread has separate
+* **Stack** - Each thread has run-time stack where frames are stored with method calls (depth 20,000-ish calls). All local variables of that method are stored in their corresponding frame
+* **PC Registers** - store address of current execution instruction. Each thread has separate
 Native Method Stacks - For every thread, separate native stack is created. It stores native method information.
 ### Execution Engine
 execute bytecode (.class), contain two executing modes client and server
