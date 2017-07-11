@@ -34,7 +34,7 @@
 If object/collection implements Iterable, it means that it has method `iterator()` which return an iterator that can loop through objects in the collection.
 ### Comparable & Comparator
 ### Arrays & Collections
-They contains static util methods for a work with Array/Collection
+Classes contain static util methods for a work with Array/Collection
 
 ## Lambda Expressions
 * They are anonymous functions that are not associated with a class and can be treated as value
