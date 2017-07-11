@@ -16,7 +16,7 @@ Method signature can contain checked exception
 ## Reference Types
 * **5 types**: [class](https://github.com/OndrejKucera/java_knowledge/wiki/Basics/#classes), [interface](https://github.com/OndrejKucera/java_knowledge/wiki/Basics/#interfaces), [enumerate](https://github.com/OndrejKucera/java_knowledge/wiki/Basics/#enums), [annotation](https://github.com/OndrejKucera/java_knowledge/wiki/Basics/#annotations), [array](https://github.com/OndrejKucera/java_knowledge/wiki/Basics/#arrays)
 * They are user-defined, can be "unlimited" number of them
-* Memory for reference types (objects) is **dynamically allocated on HEAP**
+* Memory for reference types (objects) is **dynamically allocated on [HEAP](https://github.com/OndrejKucera/java_knowledge/wiki/Java-Virtual-Machine#jvm-memory)**
 * When object is passed to method, only reference to memory is passed (the memory is NOT copied) => Java is strictly **pass-by-value** -> it sends copy of reference
 * Java program can not manipulate (like C) with references
 * Can be **converted** - widening conversions (allowed automatically by the compiler) or narrowing conversions that require a cast (and possibly a runtime check).
