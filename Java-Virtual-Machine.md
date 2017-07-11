@@ -30,6 +30,7 @@ Extension classloader - used only load JDK extension
 Application classloader - loads application code from classpath
 It is possible to define your own loader (then you will need reflection)
 ### JVM Memory
+http://blog.jamesdbloom.com/JVMInternals.html#stack_restrictions
 Heap - contiguous (shared) block of memory, which is reserved at JVM startup. It is used for 	all new objects. (4 parts: eden, 2 survivor space, old generation)
 OutOfMemoryError - When java heap is full. We can use ‘Java Heap dump’ which is a snapshot of Java Heap Memory (commands jmap, jhat)
 MetaSpace - it is in native memory (OS heap), Metaspace auto increases its size by default, it is garbage collected when reach MaxMetaspaceSize. It contains Method area + code cache (JIT optimization)
