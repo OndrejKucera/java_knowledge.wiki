@@ -66,16 +66,16 @@ Method signature can contain checked exception
 * You can use `Enum` for **singleton pattern**. It will automatically support serialization and also guarantee thread-safety. Plus, it already has the private constructor.
  
 ### Annotations
-specialized kind of interface that annotate some part of code
-annotations do not change action of a compiled program but can change how program is treated by compiler (useful hint to compiler and IDE).
-should not change semantic of program and instead provide only information for compiler and etc.
-3 types of annotations: marker, single value, full
-Java defines built-in annotations:
-there are many imported from java.lang.annotation: @Target, @Retention, atd.
-5 are included in java.lang: @Deprecated, @Override and @SuppressWarnings, @SafeVarargs, @FunctionalInterface
-@FunctionalInterface (interface can be used as a target for lambda expression)
-all extend java.lang.annotation.Annotation
-"meta-annotations" for specifying where new annotation type should be use. Two type: @Target and @Retention.
+* Specialized kind of interface that annotates some part of code
+* Annotations **do not change the action** of a compiled program but can change how a program is **treated by a compiler** (useful hint to compiler and IDE)
+* It should not change semantic of the program and instead provide only information for compiler etc.
+* There are **3 types** of annotations: marker, single value and full
+#### Java defines built-in annotations:
+* There are many imported from `java.lang.annotation`: `@Target`, `@Retention`, atd.
+* 5 are included in `java.lang`: `@Deprecated`, `@Override` and `@SuppressWarnings`, `@SafeVarargs`, `@FunctionalInterface`
+* `@FunctionalInterface` (interface can be used as a target for lambda expression)
+* all annotations extend `java.lang.annotation.Annotation`
+* **meta-annotations** for specifying where new annotation type should be used. Two type: `@Target` and `@Retention`
 
 ## Generic types
 <T> it's called 'type parameter'
