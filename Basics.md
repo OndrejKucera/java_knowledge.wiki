@@ -59,11 +59,11 @@ Method signature can contain checked exception
 * **Marker interface**: empty interface, a technique to provide additional information about an object. By method instanceof() can be checked. (i.e. java.io.Serializable)
  
 ### Enums
-have limited functionality, all (implicitly) extend java.lang.Enum
-All enums are effectively static, if it is member of class
-can not be extended, therefore enums themselves are always final
-It may implement interface
-You can use enum for singleton pattern. It will automatically support serialization and also guarantee thread-safety. + it’s already have private constructor.
+* It have limited functionality, all (implicitly) extend `java.lang.Enum`
+* All enums are effectively `static`, if it is member of class
+* It **can not be extended**, therefore enums themselves are always `final`
+* It may implement interface
+* You can use `Enum` for **singleton pattern**. It will automatically support serialization and also guarantee thread-safety. Plus, it already has the private constructor.
  
 ### Annotations
 specialized kind of interface that annotate some part of code
