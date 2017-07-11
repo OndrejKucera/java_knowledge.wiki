@@ -6,17 +6,18 @@
   * `-Xmn<young size>[g|m|k]`
   * `-XX:SurvivorRatio=<ratio>`
   * `-XX:+HeapDumpOnOutOfMemoryError`
-### Class files
-it has very specific layout with section of magic number, standard version, constant pool, access flag (public, ...), class name, inheritance info, implemented interfaces, fields, methods, attributes
-often used section is constant pool. It holds representation of all methods, classes, fields and constants that class needs to refer to
-### Class object
-you can obtain class object by method o.getClass(), String.class, Integer.TYPE. Class object contains metadata: methods, fields, constructors
-### Memory address
-jvm memory is array of bytes with addresses (pointer), where one field has 4 bytes.
-Java references are called handles, it is pointer on pointer. Second pointers are stored in special table.
-### Memory object
-http://www.slideshare.net/cnbailey/memory-efficient-java
-### Class Loader
+  * ...
+* **Class Files**
+  * It has very specific layout with section of magic number, standard version, constant pool, access flag (public, ...), class name, inheritance info, implemented interfaces, fields, methods, attributes
+  * The often used section is the constant pool. It holds representation of all methods, classes, fields, and constants that class needs to refer to
+* **Class Object**
+  * Class object can be obtained by method `o.getClass()`, `String.class`, `Integer.TYPE`. Class object contains metadata - **methods**, **fields**, **constructors**
+* **Memory Addresses**
+  * JVM memory is an **array of bytes** with addresses (pointer), where one field has 4 bytes.
+  * **Java references** are called _handles_. It is a pointer to a pointer. Second pointers are stored in the special table.
+* **Memory Object**
+  * http://www.slideshare.net/cnbailey/memory-efficient-java
+* **Class Loader**
 add new types to running JVM process and it is only way how new code can enter a system.
 **loading** - loader reads class files and generates binary data into method area. For every class is stored: type, name and parent name, constans, references (class, field, method), method code. After loading class object, the JVM creates (only one) object of type Class in the Metaspace (non-heap memory).
 **linking**:
