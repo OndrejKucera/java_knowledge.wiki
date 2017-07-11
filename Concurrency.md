@@ -1,5 +1,5 @@
 ## Concurrency
-* **Thread** - It is smaller unit than process, each thread can be scheduled independently and has its own stack and program counter but share memory and objects with other threads in the same process.
+* **Thread** - It is smaller unit than process, each thread can be **scheduled independently** and has its **own stack** and **program counter** but **shares memory and objects** with other threads in the same process.
 * Thread Lifecycle:
   * `NEW` - created, but not started yet
   * `RUNNABLE` - is running or is available to run
