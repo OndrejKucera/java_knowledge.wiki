@@ -1,11 +1,11 @@
 ## Java Virtual Machine
-abstract computing machine (i.e. JVM HotSpot)
-JVM parameters:
--Xms<heap size>[g|m|k] -Xmx<heap size>[g|m|k]
--XX:MaxMetaspaceSize=<metaspace size>[g|m|k]
--Xmn<young size>[g|m|k]
--XX:SurvivorRatio=<ratio>
--XX:+HeapDumpOnOutOfMemoryError
+* Abstract computing machine (i.e. JVM HotSpot)
+* JVM parameters:
+  * `-Xms<heap size>[g|m|k] -Xmx<heap size>[g|m|k]`
+  * `-XX:MaxMetaspaceSize=<metaspace size>[g|m|k]`
+  * `-Xmn<young size>[g|m|k]`
+  * `-XX:SurvivorRatio=<ratio>`
+  * `-XX:+HeapDumpOnOutOfMemoryError`
 ### Class files
 it has very specific layout with section of magic number, standard version, constant pool, access flag (public, ...), class name, inheritance info, implemented interfaces, fields, methods, attributes
 often used section is constant pool. It holds representation of all methods, classes, fields and constants that class needs to refer to
