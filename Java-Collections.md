@@ -38,7 +38,7 @@ Classes contain static util methods for a work with Array/Collection
 
 ## Lambda Expressions
 * They are anonymous functions that are not associated with a class and can be treated as value
-* Can be used whenever the type is a functional interface (single abstract method, SAM). It provides the implementation of the abstract method.  
+* Can be used whenever the type is a functional interface ([single abstract method, SAM](https://stackoverflow.com/a/17913661/5826090)). It provides the implementation of the abstract method.  
 **Lambda expression should satisfy:**
   * Lambda must appear where an instance of an interface (@FunctionalInterface) type is expected
   * Expected interface type should have exactly one mandatory method (single non-default method)
