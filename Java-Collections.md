@@ -46,20 +46,20 @@ Classes contain static util methods for a work with Array/Collection
 * Variable in the surrounding scope can be used in a Lambda expression, but they must be either final or effectively final
 * **Method** (static or instance) **reference**: `target_reference::method_name` 
 * `Consumer<T>` takes single value and returns nothing
-* **Supplier** is opposite to Consumer
+* `Supplier` is opposite to Consumer
 * `Function<T, R>` accepts one argument and returns one
 * `UnaryOperator<T>` is specialized form of function
 * `BinaryOperator<T>` is specialized form of BiFuntion
 * `Predicate<T>` is boolean-value function of one argument
 
 ## Streams
-New lazy evaluated abstraction of collection. It has similar role to Iterator.
-It can be generated from collection via stream() method
-Sequence of operator (pipeline) can be applied on the collection
-The result needs to be gathered back into collection on the end of pipeline. We can use Collector or terminal method as reduce()
-Streams supports parallel access -> multithreaded way
-Streams do not manage storage for data. It is possible to build infinite stream and collect() won’t work for them.
-Filter: method accepts instance of Predicate (fits for a Lambda expression too) that takes in one value and returns Boolean value. Predicate has also method or().
-Map: use interface Function<T, R> and transforming collection one type into collection of different type.
-ForEach: takes argument of type Consumer<T> it means that one value is accepted, but nothing is returned.
-Reduce: takes two arguments identity and aggregator. The aggregator is type of  BinaryOperator<T>.
+* New **lazy evaluated** abstraction of the `Collection`. It has a similar role to `Iterator`.
+* It can be generated from collection via `stream()` method
+* Sequence of operator (pipeline) can be applied to the collection
+* The result needs to be gathered back into collection on the end of pipeline. We can use `Collector` or terminal method as `reduce()`
+* Streams supports parallel access - **multithreaded way**
+* Streams do not manage storage for data. It is possible to build infinite stream but `collect()` won’t work for them.
+* **Filter** accepts an instance of `Predicate` (fits for a Lambda expression too) that takes in one value and returns a boolean value. The predicate has also method `or()`.
+* **Map** uses interface `Function<T, R>` and transforming collection one type into a collection of a different type.
+* **ForEach** takes an argument of type `Consumer<T>`. That means that one value is accepted, but nothing is returned.
+* **Reduce** takes two arguments identity and aggregator. The aggregator is the type of `BinaryOperator<T>`.
