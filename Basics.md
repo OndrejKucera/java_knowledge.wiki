@@ -69,49 +69,48 @@ Method signature can contain checked exception
 * Specialized kind of interface that annotates some part of code
 * Annotations **do not change the action** of a compiled program but can change how a program is **treated by a compiler** (useful hint to compiler and IDE)
 * It should not change semantic of the program and instead provide only information for compiler etc.
-* There are **3 types** of annotations: marker, single value and full
-#### Java defines built-in annotations:
+* There are **3 types** of annotations: marker, single value and full  
+#### Java defines built-in annotations
 * There are many imported from `java.lang.annotation`: `@Target`, `@Retention`, atd.
 * 5 are included in `java.lang`: `@Deprecated`, `@Override` and `@SuppressWarnings`, `@SafeVarargs`, `@FunctionalInterface`
 * `@FunctionalInterface` (interface can be used as a target for lambda expression)
-* all annotations extend `java.lang.annotation.Annotation`
+* All annotations extend `java.lang.annotation.Annotation` interface
 * **meta-annotations** for specifying where new annotation type should be used. Two type: `@Target` and `@Retention`
 
 ## Generic types
-<T> it's called 'type parameter'
-It is not possible use primitive types as value for 'type parameter'
-diamond syntax: from Java 7, less verbosity
-generic types are visible only in compile time. It is striped out by javac and is not reflected in the bytecode (it can make some code illegal i.e. overload methods)
-wildcards <?> is concept of unknown type
-bounded wildcards: <? extends List>
-generic method: is able to take instance of any reference type public static <T> T comma(T a, T b)
+* <T> it's called _type parameter_
+* It is not possible to use primitive types as value for _type parameter_
+* **Diamond syntax** is use from Java 7, less verbosity
+* Generic types are visible **only at compile time**. It is stripped out by _javac_ and is not reflected in the bytecode (it can make some code illegal i.e. overload methods)
+* **Wildcards** `<?>` is concept of unknown type
+* **Bounded wildcards** `<? extends List>`
+* Generic method: is able to take instance of any reference type `public static <T> T comma(T a, T b)`
 
 ## Nested Types
-Are used for two reasons: code needs especially intimate access (bend rules of encapsulation), required for specific reason in very small section of code.
-4 types
-static member types: works like regular top-level (nested interface, enum and annotation are implicitly static), it can access static members of the class
-nonstatic member classes: is simply member type, has access to all fields and methods, only class can be nonstatic member types, is always associated with the instance of the enclosing type
-local classes:  has its own copy of local variables, Java implements ‘closures’ as local classes, anonymous classes (has no name), and lambda expressions (that replaces anonymous classes)
+* Are used for two reasons: code needs especially **intimate access** (bend rules of encapsulation), required for a specific reason in a very small **section of code**.
+### 4 types
+* Static member types: works like regular top-level (nested interface, enum and annotation are implicitly static), it can access static members of the class
+* Nonstatic member classes: is simply member type, has access to all fields and methods, only class can be nonstatic member types, is always associated with the instance of the enclosing type
+* local classes:  has its own copy of local variables, Java implements ‘closures’ as local classes, anonymous classes (has no name), and lambda expressions (that replaces anonymous classes)
  
 ## Packages
-package is named collection of (related) classes
-java.lang: contains most fundamental classes of language
-java.util: contains utility classes
-java.io: contains classes for input and output
-java.net: classes for networking
-CLASS PATH => let know interpreter where to look for other classes
-Command ‘java’ run interpreter, jar archive '-jar' or '-classpath' can be used
+* Package is a named collection of (related) classes
+* `java.lang`: contains most fundamental classes of language
+* `java.util`: contains utility classes
+* `java.io`: contains classes for input and output
+* `java.net`: classes for networking
+* **CLASS PATH** - let know interpreter where to look for other classes
+* Command `java` run interpreter, jar archive '-jar' or '-classpath' can be used
  
 ## java.lang.Object
-toString(): return textual representation of an object
-equals(), hashCode(): if two objects are equal they should have same hashes
-If method equals() is override then method hashCode() must be override too
-Comparable::compareTo(): for ordering
-clone(): it works only if java.lang.Clonable interface is implemented. Use rather copy by constructor!
-finalize(): called by the garbage collector on an object when garbage collection determines that there are no more references to the object
-getClass(): returns the runtime class of this object
-notify(): wakes up a single thread that is waiting on this object's monitor
-wait(): causes the current thread to wait until another thread invokes the notify()
+* `toString()` returns textual representation of an object
+* `equals()`, `hashCode()` if two objects are equal they should have same hashes. When method equals() is overridden then method hashCode() must be overridden too
+* `Comparable::compareTo()`: for ordering
+* `clone()` works only if `java.lang.Clonable` interface is implemented. Use rather copy by constructor!
+* `finalize()` is called by the garbage collector on an object when garbage collection determines that there are no more references to the object
+* `getClass()` returns the runtime class of this object
+* `notify()` wakes up a single thread that is waiting on this object's monitor
+* `wait()` causes the current thread to wait until another thread invokes the notify()
  
 ## Exceptions
 * There are 2 types of exceptions - checked and unchecked
