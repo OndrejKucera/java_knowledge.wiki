@@ -43,7 +43,7 @@ http://blog.jamesdbloom.com/JVMInternals.html#stack_restrictions
 ### Execution Engine
 * It executes bytecode (.class), contain two **executing modes** client and server
 * **Interpreter** - interprets bytecode line by line, if method is called many time, every time interpreted is required
-* Just-In-Time Compiler(JIT) - increase the efficiency of Interpreter. It compiles entire bytecode change it to native code, whenever Interpreter see repeated method is called
-* Garbage Collector - destroy unreferenced object from Heap Memory
+* **Just-In-Time Compiler(JIT)** - increase the efficiency of Interpreter. It compiles entire bytecode change it to native code, whenever Interpreter see repeated method is called
+* **Garbage Collector** - destroy unreferenced object from Heap Memory
 ### Java Native Interface (JNI)
 ### Native Method Libraries
