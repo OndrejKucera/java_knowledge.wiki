@@ -1,4 +1,4 @@
-These notes definitely are not exhausted knowledge about Java.
+The wiki notes are not exhausted knowledge about Java. One of my main resources was book [Java in nutshell](http://shop.oreilly.com/product/0636920030775.do) 
 
 ## General Information
 * 1996 Java 1.0
