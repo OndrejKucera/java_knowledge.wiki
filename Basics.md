@@ -49,14 +49,14 @@ Method signature can contain checked exception
 * `java.util.Arrays` has lot of utility methods as sorting, searching, comparing 
  
 ### Interfaces
-* All mandatory methods are implicitly abstract and public
+* All mandatory methods are implicitly `abstract` and `public`
 * Interface doesn’t define any instance fields. Fields are an implementation detail and interface is specification not implementation
 * May contain nested types and it is implicitly public and static
-* `default` method  - important for backward compatibility) and `static` (flaw in the design) method since Java 8
-not possible to make an instance of an interface (no constructor) https://stackoverflow.com/questions/512877/why-cant-i-define-a-static-method-in-a-java-interface
-it can extend other interfaces 
-class has to declare all method of all interfaces, which implements, otherwise it has to be abstract.
-Marker interface: empty interface, technique to provide additional information about an object. By method instanceof() can be checked. (i.e. java.io.Serializable)
+* There is allowed (since Java 8) `default` method that is important for backward compatibility and `static` (flaw in the design) method, which can not be overridden
+* Not possible to make an instance of an interface (there is no constructor) 
+* Interface can extend other interfaces 
+* Class has to declare all method of all interfaces, which implements, otherwise it has to be abstract
+* **Marker interface**: empty interface, a technique to provide additional information about an object. By method instanceof() can be checked. (i.e. java.io.Serializable)
  
 ### Enums
 have limited functionality, all (implicitly) extend java.lang.Enum
@@ -116,6 +116,7 @@ wait(): causes the current thread to wait until another thread invokes the notif
 ## Exceptions
 * There are 2 types of exceptions - checked and unchecked
 * **Checked exceptions** arise under well-defined circumstances. Application may be able to partially or fully **recover**
+* The JVM doesn’t know any such thing as checked exception, only the Java language does.
 * Use **unchecked exception** when there is **no recovery**. For example, when the memory of the server is overused. Examples of unchecked exceptions are OutOfMemoryError or NullPointerException
 * Subclass of Exception is RuntimeException is also unchecked
 * It is an object of `java.lang.Throwable`, which has one of two subclasses `java.lang.Error` and `java.lang.Exception`
