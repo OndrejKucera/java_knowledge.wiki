@@ -1,4 +1,4 @@
-The wiki notes are not exhausted knowledge about Java. One of my main resources was book [Java in nutshell](http://shop.oreilly.com/product/0636920030775.do) 
+The wiki notes are not exhausted knowledge about Java. It reflects (so far) only Java 8. One of my main resources was book [Java in nutshell](http://shop.oreilly.com/product/0636920030775.do) 
 
 ## General Information
 * 1996 Java 1.0
@@ -15,7 +15,7 @@ class file. It is the smallest unit of functionality the platform will deal with
 * **JVM**: interpreter, memory management, provide cross-platform environment (and secure), self-management (optimization) 
 * **[JIT](https://github.com/OndrejKucera/java_knowledge/wiki/Java-Virtual-Machine#execution-engine)**: just-in-time compilation, JVM defines the most usable part of the code and focusing optimization on it.
 * **Java 8**: lambda expression, overhaul of core collection, 'default' in interfaces, ...
-* **Java 9**: ?
+* **Java 9**: September 21st
 
 ## Syntax
 * Document begins with a package and some import is followed
