@@ -11,7 +11,7 @@ The wiki notes are not exhausted knowledge about Java. It reflects (so far) only
 class file. It is the smallest unit of functionality the platform will deal with
 * **javac**: produce bytecode, But! it is not a real compiler
 * Start an application: `java <arguments> <program name>`
-* **bytecode**: It is an intermediate representation (half-source-half-machine code). One instruction has single byte. It means there are only 256 instructions. Why does bytecode exist? We want something efficient to run on JVM. (big-endian)
+* **bytecode**: It is an intermediate representation (half-source-half-machine code). One instruction has single byte. It means there are only 256 instructions. Why does bytecode exist? We want something efficient to run on JVM. ([big-endian](https://en.wikipedia.org/wiki/Endianness#Big))
 * **JVM**: interpreter, memory management, provide cross-platform environment (and secure), self-management (optimization) 
 * **[JIT](https://github.com/OndrejKucera/java_knowledge/wiki/Java-Virtual-Machine#execution-engine)**: just-in-time compilation, JVM defines the most usable part of the code and focusing optimization on it.
 * **Java 8**: lambda expression, overhaul of core collection, 'default' in interfaces, ...
