@@ -39,9 +39,9 @@ class file. It is the smallest unit of functionality the platform will deal with
 * `assert` designs to provide assumptions in Java code, but only when it is turn on!
 
 ## Naming
-* Class: use names that are nouns because it is designed to represent object
-* Interface: use an adjective because it provides additional information (Annotations also). If it will be using more like an abstract super class use noun as a name.
-* Method: the first word should be verb
+* **Class**: use names that are nouns because it is designed to represent object
+* **Interface**: use an adjective because it provides additional information (Annotations also). If it will be using more like an abstract super class use noun as a name.
+* **Method**: the first word should be verb
 
 ## Java Command lines tools
 * javac - Java source code compiler
