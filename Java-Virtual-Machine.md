@@ -31,7 +31,8 @@ The loader try to resolve and load class only if parent is unable
 * Application classloader - loads application code from classpath
 * It is possible to define your own loader (then you will need reflection)
 ### JVM Memory
-http://blog.jamesdbloom.com/JVMInternals.html#stack_restrictions  
+http://blog.jamesdbloom.com/JVMInternals.html#stack_restrictions 
+https://dzone.com/refcardz/java-performance-optimization 
 * **Heap** - contiguous (shared) block of memory, which is reserved at JVM startup. It is used for all new objects. (4 parts: eden, 2 survivor space, old generation)
   * OutOfMemoryError - When Java Heap is full. We can use ‘Java Heap dump’ which is a snapshot of Java Heap Memory (commands jmap, jhat)
 * **MetaSpace** - It is in native memory (OS heap), Metaspace auto increases its size by default, it is garbage collected when reaching `MaxMetaspaceSize`. It contains **Method area** + **code cache** (JIT optimization)
