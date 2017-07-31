@@ -20,3 +20,4 @@
   * https://www.infoq.com/articles/G1-One-Garbage-Collector-To-Rule-Them-All
   * http://www.oracle.com/technetwork/tutorials/tutorials-1876574.html
   * http://www.journaldev.com/2856/java-jvm-memory-model-memory-management-in-java
+  * http://product.hubspot.com/blog/g1gc-fundamentals-lessons-from-taming-garbage-collection
