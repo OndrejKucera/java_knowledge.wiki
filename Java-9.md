@@ -31,6 +31,8 @@ IntStream.iterate(0, i -> i + 2)
 ```
 
 * Optional: [ifPresentOrElse](https://docs.oracle.com/javase/9/docs/api/java/util/Optional.html#ifPresentOrElse-java.util.function.Consumer-java.lang.Runnable-), [or](https://docs.oracle.com/javase/9/docs/api/java/util/Optional.html#or-java.util.function.Supplier-)
+
+Optional can be converted into the stream really easily.
 ```
 Optional<Integer> first =
 number.stream()
@@ -38,3 +40,7 @@ number.stream()
   .findFirst()
   .or(() -> Optional.of(77));
 ```
+
+* REPL
+
+* Modularization
