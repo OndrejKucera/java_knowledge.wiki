@@ -23,8 +23,18 @@ public static Sample {
 
 * No _ - underscore is not available as a name of variable
 
-* stream takeWhile, dropWhile - https://youtu.be/Yacu1yUktjY?t=17m21s
-
+* Iterate above IntStream + [takeWhile](https://docs.oracle.com/javase/9/docs/api/java/util/stream/Stream.html#takeWhile-java.util.function.Predicate-) or [dropWhile](https://docs.oracle.com/javase/9/docs/api/java/util/stream/Stream.html#dropWhile-java.util.function.Predicate-)
+```
+IntStream.iterate(0, i -> i + 2)
+    .takeWhile(i -> i <= 5)
+    .forEach(System.out::println);
 ```
 
+* Optional: [ifPresentOrElse](https://docs.oracle.com/javase/9/docs/api/java/util/Optional.html#ifPresentOrElse-java.util.function.Consumer-java.lang.Runnable-), [or](https://docs.oracle.com/javase/9/docs/api/java/util/Optional.html#or-java.util.function.Supplier-)
+```
+Optional<Integer> first =
+number.stream()
+  .filter(e -> e > 50)
+  .findFirst()
+  .or(() -> Optional.of(77));
 ```
