@@ -1,1 +1,1 @@
-* _private_ method in interface => helpers
+* _private_ method in interface => you can write helpers for more classes, but they won't be public
