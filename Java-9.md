@@ -1,1 +1,2 @@
 * _private_ method in interface => you can write helpers for more classes, but they won't be public
+* automatic resource management => use _AutoCloseable_ for a class that is used in try-catch when we leave the scope on try-catch. Then the close method is called.
