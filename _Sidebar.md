@@ -5,5 +5,5 @@
 [5) Input/Output](https://github.com/OndrejKucera/java_knowledge/wiki/IO)  
 [6) Reflection](https://github.com/OndrejKucera/java_knowledge/wiki/Reflection)  
 [7) Java Virtual Machine](https://github.com/OndrejKucera/java_knowledge/wiki/Java-Virtual-Machine)  
-[8) Java Memory Management](https://github.com/OndrejKucera/java_knowledge/wiki/Java-memory-management)
+[8) Java Memory Management](https://github.com/OndrejKucera/java_knowledge/wiki/Java-memory-management)  
 [9) Changes in Java 9](https://github.com/OndrejKucera/java_knowledge/wiki/Java-9)
