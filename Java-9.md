@@ -21,7 +21,9 @@ public static Sample {
 }
 ```
 
-* No _ -
+* No _ - underscore is not available as a name of variable
+
+* stream takeWhile, dropWhile - https://youtu.be/Yacu1yUktjY?t=17m21s
 
 ```
 
