@@ -1,0 +1,1 @@
+* _private_ method in interface => helpers
