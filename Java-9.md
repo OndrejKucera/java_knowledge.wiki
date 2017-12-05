@@ -51,8 +51,25 @@ number.stream()
 
 ### Modularization
  * the problem:
-   * big jars
-   * lack of clarity on dependencies
-   * public is too open
-   * class path -> fail late or early
+  * big jars
+  * lack of clarity on dependencies
+  * public is too open
+  * class path -> fail late or early
+  * reflection can be used when module is opened or module opens a package
  * JDK Modularized
+   * module: collection of data with name, requires (only modules), exports (only packages)
+   * every JDK module depends on java.base
+   * public is not the same anymore
+ * Create module:
+   * module-info.java
+```
+module com.name {
+  requires java.base; 
+  requires transitive com.for.all;
+  exports com.name.best;
+}
+```
+  * javac ... => compile the code
+  * jar ... => jar all *.class
+  * jar -f *.jar -d => says what is in jar file
+  * java -p [module_path] -m module/class => run the code
