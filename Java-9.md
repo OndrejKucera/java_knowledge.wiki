@@ -1,5 +1,5 @@
 * **Interface private methods**
- * you can write helpers for more classes, but they won't be public
+  * you can write helpers for more classes, but they won't be public
 ```
 interface Util {
   default int getNumber() { return helper(); }
@@ -8,7 +8,7 @@ interface Util {
 ```
 
 * **Effectively final in try-with-resources**
- * use _AutoCloseable_ for a class that is used in try-catch when we leave the scope on try-catch. Then the close method is automatically called. (can be dangerous!)
+  * use _AutoCloseable_ for a class that is used in try-catch when we leave the scope on try-catch. Then the close method is automatically called. (can be dangerous!)
 ```
 class Resource implements AutoCloseable {
   public void foo() { ... };
@@ -23,11 +23,11 @@ public static Sample {
 ```
 
 * **No _** 
- * underscore is not available as a name of a variable.
+  * underscore is not available as a name of a variable.
 
 * **Iterate above IntStream**
- * [takeWhile](https://docs.oracle.com/javase/9/docs/api/java/util/stream/Stream.html#takeWhile-java.util.function.Predicate-)
- * [dropWhile](https://docs.oracle.com/javase/9/docs/api/java/util/stream/Stream.html#dropWhile-java.util.function.Predicate-)
+  * [takeWhile](https://docs.oracle.com/javase/9/docs/api/java/util/stream/Stream.html#takeWhile-java.util.function.Predicate-)
+  * [dropWhile](https://docs.oracle.com/javase/9/docs/api/java/util/stream/Stream.html#dropWhile-java.util.function.Predicate-)
 ```
 IntStream.iterate(0, i -> i + 2)
     .takeWhile(i -> i <= 5)
@@ -35,8 +35,8 @@ IntStream.iterate(0, i -> i + 2)
 ```
 
 * **Optional**
- * [ifPresentOrElse](https://docs.oracle.com/javase/9/docs/api/java/util/Optional.html#ifPresentOrElse-java.util.function.Consumer-java.lang.Runnable-)
- * [or](https://docs.oracle.com/javase/9/docs/api/java/util/Optional.html#or-java.util.function.Supplier-)
+  * [ifPresentOrElse](https://docs.oracle.com/javase/9/docs/api/java/util/Optional.html#ifPresentOrElse-java.util.function.Consumer-java.lang.Runnable-)
+  * [or](https://docs.oracle.com/javase/9/docs/api/java/util/Optional.html#or-java.util.function.Supplier-)
 ```
 Optional<Integer> first =
 number.stream()
@@ -44,23 +44,23 @@ number.stream()
   .findFirst()
   .or(() -> Optional.of(77));
 ```
- * Optional can be converted into the stream really easily.
+  * Optional can be converted into the stream really easily.
 
 * **REPL**
 
 * **Modularization**
- * the problem:
-  * big jars
-  * lack of clarity on dependencies
-  * public is too open
-  * class path -> fail late or early
-  * reflection can be used when module is opened or module opens a package
- * JDK Modularized
-   * module: collection of data with name, requires (only modules), exports (only packages)
-   * every JDK module depends on java.base
-   * public is not the same anymore
- * Create module:
-   * module-info.java
+  * the problem:
+    * big jars
+    * lack of clarity on dependencies
+    * public is too open
+    * class path -> fail late or early
+    * reflection can be used when module is opened or module opens a package
+  * JDK Modularized
+    * module: collection of data with name, requires (only modules), exports (only packages)
+    * every JDK module depends on java.base
+    * public is not the same anymore
+  * Create module:
+    * module-info.java
 ```
 module com.name {
   requires java.base; 
@@ -68,7 +68,7 @@ module com.name {
   exports com.name.best;
 }
 ```
-  * javac ... => compile the code
-  * jar ... => jar all *.class
-  * jar -f *.jar -d => says what is in jar file
-  * java -p [module_path] -m module/class => run the code
+    * javac ... => compile the code
+    * jar ... => jar all *.class
+    * jar -f *.jar -d => says what is in jar file
+    * java -p [module_path] -m module/class => run the code
