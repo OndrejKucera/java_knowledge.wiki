@@ -35,6 +35,7 @@ IntStream.iterate(0, i -> i + 2)
 ```
 
 * **Optional**
+  * Optional can be converted into the stream really easily.
   * [ifPresentOrElse](https://docs.oracle.com/javase/9/docs/api/java/util/Optional.html#ifPresentOrElse-java.util.function.Consumer-java.lang.Runnable-)
   * [or](https://docs.oracle.com/javase/9/docs/api/java/util/Optional.html#or-java.util.function.Supplier-)
 ```
@@ -44,7 +45,6 @@ number.stream()
   .findFirst()
   .or(() -> Optional.of(77));
 ```
-  * Optional can be converted into the stream really easily.
 
 * **REPL**
 
@@ -60,6 +60,10 @@ number.stream()
     * every JDK module depends on java.base
     * public is not the same anymore
   * Create module:
+    * javac ... => compile the code
+    * jar ... => jar all *.class
+    * jar -f *.jar -d => says what is in jar file
+    * java -p [module_path] -m module/class => run the code
     * module-info.java
 ```
 module com.name {
@@ -68,7 +72,4 @@ module com.name {
   exports com.name.best;
 }
 ```
-    * javac ... => compile the code
-    * jar ... => jar all *.class
-    * jar -f *.jar -d => says what is in jar file
-    * java -p [module_path] -m module/class => run the code
+
