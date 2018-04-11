@@ -36,7 +36,7 @@ https://dzone.com/refcardz/java-performance-optimization
 * **Heap** - contiguous (shared) block of memory, which is reserved at JVM startup. It is used for all new objects. (4 parts: eden, 2 survivor space, old generation)
   * OutOfMemoryError - When Java Heap is full. We can use ‘Java Heap dump’ which is a snapshot of Java Heap Memory (commands jmap, jhat)
 * **MetaSpace** - It is in native memory (OS heap), Metaspace auto increases its size by default, it is garbage collected when reaching `MaxMetaspaceSize`. It contains **Method area** + **code cache** (JIT optimization)
-  * problem with class loader leak - There can be too many classes are loaded
+  * problem with class loader leak - There can be too many classes loaded
   * Method area - all class level information - class name, parent name class name, methods bytecode, and variables information etc. are stored, including static variables
 * **Stack** - Each thread has run-time stack where frames are stored with method calls (depth 20,000-ish calls). All **local variables** of that method are stored **in their corresponding frame**
 * **PC Registers** - store address of current execution instruction. Each thread has separate
